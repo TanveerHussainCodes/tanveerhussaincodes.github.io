@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tanveer Hussain Shah | Data Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --ink-muted: #555550;
+    --ink-faint: #999994;
+    --surface: #f7f6f2;
+    --surface-card: #ffffff;
+    --accent: #1a5cff;
+    --accent-warm: #ff5c1a;
+    --accent-teal: #0fa896;
+    --border: rgba(0,0,0,0.08);
+    --border-strong: rgba(0,0,0,0.14);
+    --radius: 16px;
+    --radius-sm: 8px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--surface);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2.5rem;
+    background: rgba(247,246,242,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.1rem;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.875rem; font-weight: 400;
+    color: var(--ink-muted); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta {
+    background: var(--ink); color: #fff;
+    font-size: 0.8rem; font-weight: 500;
+    padding: 0.5rem 1.25rem;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .nav-cta:hover { opacity: 0.8; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 7rem 2.5rem 4rem;
+    max-width: 1200px; margin: 0 auto;
+    gap: 4rem;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.8rem; font-weight: 500;
+    color: var(--accent-teal);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 24px; height: 2px;
+    background: var(--accent-teal);
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--ink-muted);
+    line-height: 1.75;
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--ink); color: #fff;
+    padding: 0.875rem 2rem;
+    border-radius: 100px;
+    font-size: 0.9rem; font-weight: 500;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+  .btn-outline {
+    border: 1.5px solid var(--border-strong);
+    color: var(--ink);
+    padding: 0.875rem 2rem;
+    border-radius: 100px;
+    font-size: 0.9rem; font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .btn-outline:hover { background: rgba(0,0,0,0.04); }
+
+  .hero-visual {
+    display: flex; flex-direction: column; gap: 1.25rem;
+  }
+  .stat-cards {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  }
+  .stat-card {
+    background: var(--surface-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+  }
+  .stat-card .num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem; font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 0.35rem;
+  }
+  .stat-card .num.blue { color: var(--accent); }
+  .stat-card .num.warm { color: var(--accent-warm); }
+  .stat-card .num.teal { color: var(--accent-teal); }
+  .stat-card .num.dark { color: var(--ink); }
+  .stat-card .label {
+    font-size: 0.8rem; color: var(--ink-faint);
+    font-weight: 400;
+  }
+  .cert-badge {
+    background: var(--surface-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .badge-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: #e8f0fe;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; flex-shrink: 0;
+  }
+  .badge-title { font-weight: 500; font-size: 0.9rem; margin-bottom: 0.2rem; }
+  .badge-sub { font-size: 0.78rem; color: var(--ink-faint); }
+
+  /* SECTION STRUCTURE */
+  section { max-width: 1200px; margin: 0 auto; padding: 5rem 2.5rem; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.75rem; font-weight: 500;
+    color: var(--ink-faint);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .section-label::before {
+    content: '';
+    width: 16px; height: 1.5px;
+    background: var(--ink-faint);
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin-bottom: 3rem;
+  }
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 0.75rem;
+  }
+  .skill-chip {
+    background: var(--surface-card);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 0.6rem 1.25rem;
+    font-size: 0.875rem; font-weight: 400;
+    text-align: center;
+    color: var(--ink);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-chip:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .skill-chip.primary {
+    background: var(--ink); color: #fff;
+    border-color: var(--ink);
+  }
+
+  /* EXPERIENCE */
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+  .timeline-item {
+    display: grid; grid-template-columns: 200px 1fr;
+    gap: 2.5rem;
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--border);
+  }
+  .timeline-item:last-child { border-bottom: 1px solid var(--border); }
+  .timeline-meta { padding-top: 0.2rem; }
+  .timeline-date {
+    font-size: 0.8rem; color: var(--ink-faint);
+    margin-bottom: 0.5rem;
+  }
+  .timeline-company {
+    font-size: 0.85rem; font-weight: 500;
+    color: var(--accent);
+  }
+  .timeline-location {
+    font-size: 0.78rem; color: var(--ink-faint);
+    margin-top: 0.25rem;
+  }
+  .timeline-role {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.15rem; font-weight: 600;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+  }
+  .timeline-desc {
+    font-size: 0.875rem; color: var(--ink-muted);
+    margin-bottom: 1rem; font-style: italic;
+  }
+  .timeline-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .timeline-bullets li {
+    font-size: 0.875rem; color: var(--ink-muted);
+    padding-left: 1.25rem; position: relative;
+    line-height: 1.6;
+  }
+  .timeline-bullets li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--accent); font-size: 0.8rem;
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.25rem;
+  }
+  .project-card {
+    background: var(--surface-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    transition: transform 0.25s, box-shadow 0.25s;
+    display: flex; flex-direction: column;
+  }
+  .project-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+  .project-tag {
+    display: inline-block;
+    font-size: 0.72rem; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 0.3rem 0.75rem;
+    border-radius: 100px;
+    margin-bottom: 1rem;
+  }
+  .tag-excel { background: #e8f5e9; color: #2e7d32; }
+  .tag-python { background: #e3f2fd; color: #1565c0; }
+  .tag-sql { background: #fff3e0; color: #e65100; }
+  .tag-powerbi { background: #fce4ec; color: #c62828; }
+  .project-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem; font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+  .project-period { font-size: 0.75rem; color: var(--ink-faint); margin-bottom: 0.75rem; }
+  .project-summary { font-size: 0.85rem; color: var(--ink-muted); margin-bottom: 1rem; line-height: 1.65; }
+  .project-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; margin-top: auto; }
+  .project-bullets li {
+    font-size: 0.8rem; color: var(--ink-muted);
+    padding-left: 1rem; position: relative;
+    line-height: 1.55;
+  }
+  .project-bullets li::before {
+    content: '·';
+    position: absolute; left: 0;
+    color: var(--ink-faint); font-size: 1rem;
+  }
+
+  /* EDUCATION */
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .edu-card {
+    background: var(--surface-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+  }
+  .edu-degree {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem; font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.35rem;
+  }
+  .edu-uni { font-size: 0.875rem; color: var(--accent); font-weight: 500; margin-bottom: 0.5rem; }
+  .edu-meta { font-size: 0.8rem; color: var(--ink-faint); }
+  .edu-cgpa {
+    display: inline-block;
+    background: #f0f7ff; color: var(--accent);
+    font-size: 0.75rem; font-weight: 600;
+    padding: 0.25rem 0.75rem; border-radius: 100px;
+    margin-top: 0.75rem;
+  }
+  .medal-badge {
+    display: inline-block;
+    background: #fffbf0; color: #b8860b;
+    font-size: 0.75rem; font-weight: 600;
+    padding: 0.25rem 0.75rem; border-radius: 100px;
+    margin-top: 0.5rem; margin-left: 0.5rem;
+  }
+
+  /* CERTIFICATIONS */
+  .cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+  .cert-card {
+    background: var(--surface-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    display: flex; gap: 1rem;
+  }
+  .cert-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .cert-icon.google { background: #e8f0fe; }
+  .cert-icon.corvit { background: #e8f5e9; }
+  .cert-name { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.25rem; }
+  .cert-issuer { font-size: 0.8rem; color: var(--accent); margin-bottom: 0.35rem; }
+  .cert-period { font-size: 0.75rem; color: var(--ink-faint); }
+
+  /* CONTACT */
+  .contact-wrapper {
+    background: var(--ink);
+    border-radius: 24px;
+    padding: 4rem;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .contact-wrapper .section-label { color: rgba(255,255,255,0.4); }
+  .contact-wrapper .section-label::before { background: rgba(255,255,255,0.4); }
+  .contact-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .contact-sub { color: rgba(255,255,255,0.5); font-size: 0.9rem; line-height: 1.7; }
+  .contact-links { display: flex; flex-direction: column; gap: 0.75rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .contact-link:hover { background: rgba(255,255,255,0.1); }
+  .contact-link-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .contact-link-text { flex: 1; }
+  .contact-link-label { font-size: 0.75rem; color: rgba(255,255,255,0.4); margin-bottom: 0.15rem; }
+  .contact-link-val { font-size: 0.875rem; color: #fff; font-weight: 400; }
+  .contact-arrow { color: rgba(255,255,255,0.3); font-size: 1.1rem; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 2.5rem;
+    font-size: 0.8rem;
+    color: var(--ink-faint);
+    border-top: 1px solid var(--border);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-content > * {
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-eyebrow { animation-delay: 0.1s; }
+  .hero h1 { animation-delay: 0.2s; }
+  .hero-desc { animation-delay: 0.3s; }
+  .hero-actions { animation-delay: 0.4s; }
+  .hero-visual { animation: fadeUp 0.7s 0.35s ease both; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; gap: 2.5rem; }
+    section { padding: 3.5rem 1.5rem; }
+    .timeline-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .contact-wrapper { grid-template-columns: 1fr; padding: 2.5rem; gap: 2rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .stat-cards { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Tanveer Hussain Shah</a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:bukharitanveer2@gmail.com" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<div style="max-width:1200px;margin:0 auto;">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Available for Opportunities</div>
+      <h1>Data Analyst &amp;<br><em>Insight Engineer</em></h1>
+      <p class="hero-desc">Google-certified data professional with a unique blend of business acumen and technical expertise — turning complex datasets into clear, actionable decisions.</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">View My Work</a>
+        <a href="#contact" class="btn-outline">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="stat-cards">
+        <div class="stat-card">
+          <div class="num blue">8+</div>
+          <div class="label">Projects Completed</div>
+        </div>
+        <div class="stat-card">
+          <div class="num warm">3+</div>
+          <div class="label">Years Experience</div>
+        </div>
+        <div class="stat-card">
+          <div class="num teal">3.92</div>
+          <div class="label">BBA CGPA · Silver Medal</div>
+        </div>
+        <div class="stat-card">
+          <div class="num dark">3</div>
+          <div class="label">Certifications Earned</div>
+        </div>
+      </div>
+      <div class="cert-badge">
+        <div class="badge-icon">🎓</div>
+        <div>
+          <div class="badge-title">Google Advanced Data Analytics</div>
+          <div class="badge-sub">Coursera · 7-Course Specialization</div>
+        </div>
+      </div>
+      <div class="cert-badge">
+        <div class="badge-icon">📊</div>
+        <div>
+          <div class="badge-title">Currently: Data Analyst @ Ascend BPO</div>
+          <div class="badge-sub">30+ Healthcare Practices · RCM & Revenue Analytics</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Expertise</div>
+  <div class="section-title">Tools &amp; Technologies</div>
+  <div class="skills-grid">
+    <div class="skill-chip primary">Excel</div>
+    <div class="skill-chip primary">Python</div>
+    <div class="skill-chip primary">Power BI</div>
+    <div class="skill-chip primary">SQL Server</div>
+    <div class="skill-chip primary">Google BigQuery</div>
+    <div class="skill-chip">PostgreSQL</div>
+    <div class="skill-chip">Pandas</div>
+    <div class="skill-chip">NumPy</div>
+    <div class="skill-chip">Matplotlib</div>
+    <div class="skill-chip">Seaborn</div>
+    <div class="skill-chip">Plotly &amp; Dash</div>
+    <div class="skill-chip">VBA Macros</div>
+    <div class="skill-chip">Power Query</div>
+    <div class="skill-chip">Pivot Tables</div>
+    <div class="skill-chip">Web Scraping</div>
+    <div class="skill-chip">VS Code</div>
+    <div class="skill-chip">GitHub</div>
+    <div class="skill-chip">R Programming</div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Career</div>
+  <div class="section-title">Work Experience</div>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-meta">
+        <div class="timeline-date">Jul 2025 – Present</div>
+        <div class="timeline-company">Ascend BPO</div>
+        <div class="timeline-location">📍 Lahore, Pakistan</div>
+      </div>
+      <div>
+        <div class="timeline-role">Data Analyst</div>
+        <div class="timeline-desc">Software &amp; Billing Company · Healthcare Revenue Cycle Management</div>
+        <ul class="timeline-bullets">
+          <li>Analyzed RCM performance and revenue data across 30+ practices, delivering daily and monthly quality assurance summaries for operational monitoring.</li>
+          <li>Designed and automated 10+ Excel and Power BI templates for multiple PMS platforms (eCW, Azalea, Practice Suite, Tebra, MDCloud), converting raw data into clean, analysis-ready datasets.</li>
+          <li>Built VBA macros to automate client summaries and invoicing for 5+ practices, reducing manual effort and improving turnaround time.</li>
+          <li>Conducted denial analysis to identify root causes, providing actionable insights to optimize claim approvals and revenue recovery.</li>
+          <li>Developed and maintained dashboards to track key RCM KPIs including charge posting, claim status, denials, payment trends, and AR aging.</li>
+          <li>Supported management with MIS reports to enable data-driven decision-making and operational improvements.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-meta">
+        <div class="timeline-date">Sep 2022 – Jul 2025</div>
+        <div class="timeline-company">Cantab Publisher</div>
+        <div class="timeline-location">📍 Lahore, Pakistan</div>
+      </div>
+      <div>
+        <div class="timeline-role">Marketing &amp; Data Analysis Executive</div>
+        <div class="timeline-desc">Publishing company focused on educational materials</div>
+        <ul class="timeline-bullets">
+          <li>Conducted daily meetings with 6+ school principals, capturing field data and maintaining structured Excel databases.</li>
+          <li>Prepared weekly and monthly performance reports, analyzing adoption trends and school engagement.</li>
+          <li>Supported target setting and forecasting by analyzing historical data to predict future growth.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Portfolio</div>
+  <div class="section-title">Projects</div>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <span class="project-tag tag-excel">Excel</span>
+      <div class="project-title">Coffee Sales Dashboard</div>
+      <div class="project-period">Jul 2025 – Aug 2025</div>
+      <div class="project-summary">Analysis of global coffee sales through an interactive dashboard combining multiple data tables.</div>
+      <ul class="project-bullets">
+        <li>Combined multiple tables using VLOOKUP and formulas to analyze global coffee sales data</li>
+        <li>Used pivot tables, slicers, and charts to visualize trends by roast type, size, loyalty status, and sales over time</li>
+      </ul>
+    </div>
+
+    <div class="project-card">
+      <span class="project-tag tag-excel">Excel</span>
+      <div class="project-title">Road Accident Dashboard</div>
+      <div class="project-period">Apr 2025 – May 2025</div>
+      <div class="project-summary">Interactive dashboard analyzing UK road accident statistics and casualty data.</div>
+      <ul class="project-bullets">
+        <li>Built interactive Excel dashboard using Pivot Tables, slicers, and visualizations</li>
+        <li>Created KPIs to highlight casualties by severity, conditions, and vehicle type</li>
+      </ul>
+    </div>
+
+    <div class="project-card">
+      <span class="project-tag tag-python">Python</span>
+      <div class="project-title">Social Media Sentiment Analysis</div>
+      <div class="project-period">Jan 2025 – Feb 2025</div>
+      <div class="project-summary">End-to-end sentiment analysis project with interactive web-based dashboarding.</div>
+      <ul class="project-bullets">
+        <li>Executed data cleaning, EDA, feature engineering, and interactive dashboarding pipeline</li>
+        <li>Developed a web-based Dash application with dynamic filters and visualizations</li>
+      </ul>
+    </div>
+
+    <div class="project-card">
+      <span class="project-tag tag-python">Python</span>
+      <div class="project-title">Data Cleaning &amp; Analysis</div>
+      <div class="project-period">Oct 2024 – Nov 2024</div>
+      <div class="project-summary">Comprehensive data analysis across multiple real-world datasets using Python libraries.</div>
+      <ul class="project-bullets">
+        <li>Analyzed US baby names, Boston Crime Reports, and Airbnb data</li>
+        <li>Used Pandas, Matplotlib, Seaborn, and NumPy for full analysis pipeline</li>
+      </ul>
+    </div>
+
+    <div class="project-card">
+      <span class="project-tag tag-powerbi">Power BI</span>
+      <div class="project-title">US States Data Analysis</div>
+      <div class="project-period">Jun 2024 – Jul 2024</div>
+      <div class="project-summary">Power BI analysis of US states data to aid decision-making and state rankings.</div>
+      <ul class="project-bullets">
+        <li>Imported and cleaned data via web scraping techniques</li>
+        <li>Created visualizations to aid retirement decisions and state comparisons</li>
+      </ul>
+    </div>
+
+    <div class="project-card">
+      <span class="project-tag tag-sql">SQL</span>
+      <div class="project-title">Global COVID Data Analysis</div>
+      <div class="project-period">Jan 2024 – Mar 2024</div>
+      <div class="project-summary">Analysis of global COVID trends including death probability and vaccination rates.</div>
+      <ul class="project-bullets">
+        <li>Analyzed death probability, infection rates per population, and vaccination rates globally</li>
+        <li>Calculated death percentages and ranked countries based on infection rates</li>
+      </ul>
+    </div>
+
+    <div class="project-card">
+      <span class="project-tag tag-excel">Excel</span>
+      <div class="project-title">EV Sales Data Cleaning &amp; Analysis</div>
+      <div class="project-period">Jan 2024 – Feb 2024</div>
+      <div class="project-summary">Data cleaning and analysis of an EV sales dataset sourced from Kaggle.</div>
+      <ul class="project-bullets">
+        <li>Cleaned dataset by handling nulls, duplicates, misspellings, and inconsistencies</li>
+        <li>Used Power Query Editor for modeling and visualized key insights</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Academic Background</div>
+  <div class="section-title">Education</div>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-degree">MS Leadership &amp; Management</div>
+      <div class="edu-uni">Islamia University Bahawalpur</div>
+      <div class="edu-meta">Sep 2021 – Dec 2023 · Bahawalpur, Pakistan</div>
+      <div><span class="edu-cgpa">CGPA: 3.62</span></div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">Bachelor in Business Administration</div>
+      <div class="edu-uni">The University of Lahore</div>
+      <div class="edu-meta">Sep 2017 – Jun 2021 · Lahore, Pakistan</div>
+      <div>
+        <span class="edu-cgpa">CGPA: 3.92</span>
+        <span class="medal-badge">🥈 Silver Medal</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CERTIFICATIONS -->
+<section>
+  <div class="section-label">Credentials</div>
+  <div class="section-title">Certifications</div>
+  <div class="cert-grid">
+    <div class="cert-card">
+      <div class="cert-icon google">🔵</div>
+      <div>
+        <div class="cert-name">Google Advanced Data Analytics</div>
+        <div class="cert-issuer">Coursera</div>
+        <div class="cert-period">Aug 2025 – Feb 2026 · 7 Courses</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon google">🔵</div>
+      <div>
+        <div class="cert-name">Google Data Analytics</div>
+        <div class="cert-issuer">Coursera</div>
+        <div class="cert-period">Mar 2024 – Aug 2024 · 8 Courses</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon corvit">🐍</div>
+      <div>
+        <div class="cert-name">Data Analysis using Python</div>
+        <div class="cert-issuer">Corvit System</div>
+        <div class="cert-period">Feb 2025 – May 2025 · Capstone Project</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrapper">
+    <div>
+      <div class="section-label">Let's Connect</div>
+      <div class="contact-title">Open to new opportunities &amp; collaborations</div>
+      <p class="contact-sub">Whether you have a data challenge, a project idea, or just want to connect — I'd love to hear from you.</p>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:bukharitanveer2@gmail.com" class="contact-link">
+        <div class="contact-link-icon">✉️</div>
+        <div class="contact-link-text">
+          <div class="contact-link-label">Email</div>
+          <div class="contact-link-val">bukharitanveer2@gmail.com</div>
+        </div>
+        <span class="contact-arrow">↗</span>
+      </a>
+      <a href="tel:+923077447568" class="contact-link">
+        <div class="contact-link-icon">📱</div>
+        <div class="contact-link-text">
+          <div class="contact-link-label">Phone</div>
+          <div class="contact-link-val">+92 307 744 7568</div>
+        </div>
+        <span class="contact-arrow">↗</span>
+      </a>
+      <a href="https://linkedin.com" target="_blank" class="contact-link">
+        <div class="contact-link-icon">💼</div>
+        <div class="contact-link-text">
+          <div class="contact-link-label">LinkedIn</div>
+          <div class="contact-link-val">Tanveer Hussain Shah</div>
+        </div>
+        <span class="contact-arrow">↗</span>
+      </a>
+      <a href="https://github.com" target="_blank" class="contact-link">
+        <div class="contact-link-icon">🐙</div>
+        <div class="contact-link-text">
+          <div class="contact-link-label">GitHub</div>
+          <div class="contact-link-val">View My Repositories</div>
+        </div>
+        <span class="contact-arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Tanveer Hussain Shah · Data Analyst · Lahore, Pakistan</p>
+</footer>
+
+</body>
+</html>
